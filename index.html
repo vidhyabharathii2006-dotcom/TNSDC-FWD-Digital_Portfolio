@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahalakshmi | Digital Portfolio</title>
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(270deg, #ff6f61, #ffcc70, #6a11cb, #2575fc);
+      background-size: 800% 800%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    /* Glitter Particles */
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    header {
+      padding: 60px 20px;
+      animation: fadeDown 1.5s ease-in-out;
+    }
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid white;
+      width: 0;
+      animation: typing 4s steps(25) forwards, blink 0.7s step-end infinite;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.4s ease;
+    }
+    nav a:hover { 
+      color: yellow; 
+      transform: scale(1.2);
+      text-shadow: 0 0 20px yellow;
+    }
+
+    section {
+      padding: 80px 20px;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1.2s ease;
+    }
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .photo img {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 5px solid white;
+      box-shadow: 0 0 50px rgba(255,255,255,0.6);
+      animation: float 3s ease-in-out infinite;
+    }
+    h2 {
+      font-size: 2.5rem;
+      margin: 25px 0;
+    }
+    p {
+      font-size: 1.2rem;
+      max-width: 650px;
+      margin: 0 auto 25px;
+      line-height: 1.6;
+    }
+
+    .skills, .projects {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: rgba(255,255,255,0.15);
+      padding: 25px;
+      border-radius: 20px;
+      width: 220px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      transition: all 0.5s ease;
+      animation: fadeInScale 1.5s ease forwards;
+    }
+    .card:hover {
+      transform: translateY(-15px) scale(1.1);
+      background: rgba(255,255,255,0.25);
+      box-shadow: 0 0 30px rgba(255,255,255,0.8);
+    }
+
+    footer {
+      padding: 25px;
+      background: rgba(0,0,0,0.4);
+      margin-top: 50px;
+    }
+    input, textarea, button {
+      padding: 14px;
+      margin: 10px 0;
+      width: 80%;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    button {
+      background: yellow;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+    button:hover {
+      background: orange;
+      transform: scale(1.1);
+      box-shadow: 0 0 25px orange;
+    }
+
+    /* Animations */
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    @keyframes fadeInScale {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="glitter"></canvas>
+
+  <header>
+    <h3>Hello, I'm Vidhya Bharathi</h3>
+    <p>Welcome to My Digital Portfolio ✨</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about" class="photo">
+    <img src="https://i.postimg.cc/kg9mhJSQ/Snapchat-1845750575.jpg" alt="Mahalakshmi">
+    <h2>About Me</h2>
+    <p>I am Vidhya Bharathi, a passionate learner and web developer. This portfolio showcases my skills, creativity, and projects with vibrant animations and glitter effects.</p>
+  </section>
+
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="skills">
+      <div class="card">HTML5</div>
+      <div class="card">CSS3</div>
+      <div class="card">JavaScript</div>
+      <div class="card">Python</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>My Projects</h2>
+    <div class="projects">
+      <div class="card">Portfolio Website</div>
+      
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required><br>
+      <input type="email" placeholder="Your Email" required><br>
+      <textarea rows="4" placeholder="Your Message"></textarea><br>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Vidhya Bharathi. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Scroll animations
+    const sections = document.querySelectorAll('section');
+    window.addEventListener('scroll', () => {
+      const triggerBottom = window.innerHeight * 0.8;
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        if (sectionTop < triggerBottom) {
+          section.classList.add('show');
+        }
+      });
+    });
+
+    // Glitter Effect using Canvas
+    const canvas = document.getElementById('glitter');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    const stars = [];
+    for (let i = 0; i < 150; i++) {
+      stars.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.5,
+        alpha: Math.random(),
+        speed: Math.random() * 0.5 + 0.2
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      for (let star of stars) {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${star.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    function update() {
+      for (let star of stars) {
+        star.y += star.speed;
+        if (star.y > height) {
+          star.y = 0;
+          star.x = Math.random() * width;
+        }
+      }
+    }
+
+    function animate() {
+      draw();
+      update();
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
